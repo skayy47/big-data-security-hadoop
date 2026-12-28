@@ -1,0 +1,20 @@
+T11 - Comparer les schémas source, interne et diffusable. Vérifier l’aperçu masqué.
+Début : 2026-12-22T20:50:45Z
+
+source    : id_evaluation,matricule,code_module,controle,date_evaluation,note_sur_20,presence_pct
+interne   : id_evaluation,id_pseudo,code_module,controle,date_evaluation,note_sur_20,presence_pct
+diffusion : code_module,nb_evaluations,moyenne_note_sur_20
+
+# matricules, noms ou courriels retrouvés dans le fichier interne : 0
+
+# pseudonymes distincts attendus : 2400 ; présents dans l'interne : 2400 ; étudiants communs à L01 et L02 : 200, chacun gardant le même pseudonyme (HMAC avec la même clé)
+
+id_pseudo,courriel_masque
+E-e55fbfea66fc41af,e***@campus.invalid
+E-180f8571f9d30cf2,e***@campus.invalid
+E-4d4fbb71896b87c5,e***@campus.invalid
+E-4f638554823ca9b1,e***@campus.invalid
+E-e0facd1034c17503,e***@campus.invalid
+
+Observé : Pseudonymes stables (2 400 distincts), aucun matricule, nom ou courriel dans l'interne, courriels masqués, diffusion agrégée.
+Statut : Réussi

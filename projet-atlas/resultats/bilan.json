@@ -1,0 +1,28 @@
+{
+  "lots": [
+    {
+      "lot": "L01",
+      "lues": 14400,
+      "acceptees": 14400,
+      "rejetees": 0
+    },
+    {
+      "lot": "L02",
+      "lues": 606,
+      "acceptees": 600,
+      "rejetees": 6
+    }
+  ],
+  "rejeu_L02": {
+    "avant": 15000,
+    "apres": 15000,
+    "ajoutees": 0,
+    "rejetees_au_rejeu": 606
+  },
+  "total_unique": 15000,
+  "pseudonymes_distincts": 2400,
+  "seuil": {
+    "etudiants_9_diffuses": 0,
+    "etudiants_10_diffuses": 1
+  }
+}

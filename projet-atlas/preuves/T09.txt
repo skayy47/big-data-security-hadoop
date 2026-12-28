@@ -1,0 +1,43 @@
+T09 - Retirer le rôle temporaire et rejouer les trois accès de contrôle du §9.2.
+Début : 2026-12-22T20:49:45Z
+
+$ [prj_ana] klist
+Ticket cache: FILE:/home/tp4client/.tp4/prj_ana.ccache
+Default principal: prj_ana@TP4.EXAMPLE
+Valid starting       Expires              Service principal
+12/22/2026 20:44:28  12/23/2026 06:44:28  krbtgt/TP4.EXAMPLE@TP4.EXAMPLE
+	renew until 12/23/2026 20:44:28
+  -> code retour 0   (2026-12-22T20:49:47Z)
+
+# rôle Analyste retiré à prj_ana
+
+# décision refusée effective après 10.1 s
+
+$ [prj_ana] klist
+Ticket cache: FILE:/home/tp4client/.tp4/prj_ana.ccache
+Default principal: prj_ana@TP4.EXAMPLE
+Valid starting       Expires              Service principal
+12/22/2026 20:44:28  12/23/2026 06:44:28  krbtgt/TP4.EXAMPLE@TP4.EXAMPLE
+	renew until 12/23/2026 20:44:28
+  -> code retour 0   (2026-12-22T20:49:58Z)
+
+$ [prj_ana] hdfs dfs -cat /formation/tp4/projet/skia01/interne/evaluations_pseudo.csv > /tmp/atlas_lu_$$ ; r=$?; [ $r = 0 ] && echo "lu : $(wc -c < /tmp/atlas_lu_$$) octets"; rm -f /tmp/atlas_lu_$$; exit $r
+cat: Permission denied: user=prj_ana, access=READ, inode="/formation/tp4/projet/skia01/interne/evaluations_pseudo.csv":hdfs:tp4admins:-rw-------
+  -> code retour 1   (2026-12-22T20:50:01Z)
+
+$ [prj_ens] hdfs dfs -cat /formation/tp4/projet/skia01/interne/evaluations_pseudo.csv > /tmp/atlas_lu_$$ ; r=$?; [ $r = 0 ] && echo "lu : $(wc -c < /tmp/atlas_lu_$$) octets"; rm -f /tmp/atlas_lu_$$; exit $r
+lu : 791023 octets
+  -> code retour 0   (2026-12-22T20:50:05Z)
+
+$ [prj_ana] hdfs dfs -cat /formation/tp4/projet/skia01/diffusion/indicateurs_modules.csv > /tmp/atlas_lu_$$ ; r=$?; [ $r = 0 ] && echo "lu : $(wc -c < /tmp/atlas_lu_$$) octets"; rm -f /tmp/atlas_lu_$$; exit $r
+lu : 227 octets
+  -> code retour 0   (2026-12-22T20:50:09Z)
+
+# journal natif du NameNode (hdfs-audit.log)
+2026-12-22 20:49:08,728 INFO FSNamesystem.audit: allowed=true	ugi=prj_ana@TP4.EXAMPLE (auth:KERBEROS)	ip=/172.18.0.5	cmd=open	src=/formation/tp4/projet/skia01/interne/evaluations_pseudo.csv	dst=null	perm=null	proto=rpc
+2026-12-22 20:49:50,170 INFO FSNamesystem.audit: allowed=true	ugi=prj_ana@TP4.EXAMPLE (auth:KERBEROS)	ip=/172.18.0.5	cmd=open	src=/formation/tp4/projet/skia01/interne/evaluations_pseudo.csv	dst=null	perm=null	proto=rpc
+2026-12-22 20:49:56,874 INFO FSNamesystem.audit: allowed=false	ugi=prj_ana@TP4.EXAMPLE (auth:KERBEROS)	ip=/172.18.0.5	cmd=open	src=/formation/tp4/projet/skia01/interne/evaluations_pseudo.csv	dst=null	perm=null	proto=rpc
+2026-12-22 20:50:01,149 INFO FSNamesystem.audit: allowed=false	ugi=prj_ana@TP4.EXAMPLE (auth:KERBEROS)	ip=/172.18.0.5	cmd=open	src=/formation/tp4/projet/skia01/interne/evaluations_pseudo.csv	dst=null	perm=null	proto=rpc
+
+Observé : Refus effectif 10.1 s après le retrait, ticket toujours valide ; enseignant autorisé sur l'interne, analyste sur la diffusion.
+Statut : Réussi

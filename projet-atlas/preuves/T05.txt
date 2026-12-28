@@ -1,0 +1,16 @@
+T05 - Déposer un fichier témoin dans depot/ sous scolarité, puis sous analyste.
+Début : 2026-12-22T20:48:27Z
+
+$ [prj_sco] echo temoin | hdfs dfs -put - /formation/tp4/projet/skia01/depot/temoin_sco.txt
+
+  -> code retour 0   (2026-12-22T20:48:31Z)
+
+$ [prj_ana] echo temoin | hdfs dfs -put - /formation/tp4/projet/skia01/depot/temoin_ana.txt
+put: Permission denied: user=prj_ana, access=EXECUTE, inode="/formation/tp4/projet/skia01/depot":hdfs:tp4admins:drwx------
+  -> code retour 1   (2026-12-22T20:48:37Z)
+
+$ [administration hdfs] hdfs dfs -rm -skipTrash /formation/tp4/projet/skia01/depot/temoin_sco.txt
+Deleted /formation/tp4/projet/skia01/depot/temoin_sco.txt
+
+Observé : Écriture autorisée pour la scolarité, refusée pour l'analyste.
+Statut : Réussi

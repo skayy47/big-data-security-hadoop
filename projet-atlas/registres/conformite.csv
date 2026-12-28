@@ -1,0 +1,6 @@
+reference,exigence_ou_fonction,mesure,statut,preuve_datee,responsable,action_corrective
+Loi 09-08 art. 23 ; RGPD art. 32,Aucune identité en clair dans HDFS,Chiffrement avant dépôt,Conforme,"preuves/E08_conformite_et_repli.txt (C1), 2026-12-22",Scolarité,-
+RGPD art. 32,Droits natifs restrictifs,Mode 600 sur tous les fichiers,Conforme,idem (C2),Administrateur plateforme,Contrôler à chaque chargement
+Loi 09-08 art. 23,Retrait d'un accès temporaire,Rôle Analyste vidé,Conforme,idem (C3) et preuves/T09.txt,Administrateur Ranger,-
+Loi 09-08 art. 3-1-e ; RGPD art. 5-1-e,Durée de conservation appliquée,Durées proposées au registre,Écart,idem (C4),Scolarité,Automatiser la purge de depot/
+RGPD art. 32-1-a,Chiffrement en transit,Kerberos seul (hadoop.rpc.protection=authentication),Écart,preuves/E05_canaux.txt,Administrateur plateforme,"rpc.protection=privacy, chiffrement DataNode, HTTPS"

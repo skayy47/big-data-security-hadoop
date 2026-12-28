@@ -1,0 +1,9 @@
+zone,jeu_de_donnees,proprietaire,classification,finalite,duree_conservation,declencheur_effacement,destinataires,preuve
+depot/,"Lots L01, L02 et manifeste",Scolarité,Restreint (matricules),Ingestion,30 jours après acceptation,Lot accepté depuis 30 jours,prj_sco,T05
+interne/,evaluations_pseudo.csv,Responsable pédagogique,"Interne, pseudonymisé",Analyse pédagogique,Année universitaire + 1,Clôture du délai de recours,"prj_ens, prj_ana (temporaire)","T06, T09"
+confidentiel/,"identites.csv.gpg, correspondance.csv.gpg",Scolarité,"Confidentiel, chiffré",Identification légitime,Durée de la scolarité + 1 an,Fin de scolarité,prj_sco,"T08, T12"
+diffusion/,Catalogue et indicateurs,Responsable pédagogique,Diffusable dans le laboratoire,Pilotage des modules,5 ans,Indicateur remplacé ou délai échu,Les quatre rôles,"T02, T04"
+rejets/,rapport_rejets.csv,Scolarité,Restreint,Correction à la source,90 jours,Correction confirmée,prj_sco,T01
+audit/ et journaux,"Extrait d'incident, audit Ranger, hdfs-audit.log",Responsable sécurité,Restreint,Preuve et enquête,1 an,"Fin du délai, sauf incident ouvert",prj_aud,T10
+restauration/ et sauvegardes,Copie chiffrée et manifeste,Administrateur plateforme,"Confidentiel, chiffré",Reprise,30 jours glissants,Sauvegarde plus récente vérifiée,Administration,T13
+Fichiers sources (hors HDFS),CSV distribués,Scolarité,Confidentiel (identites.csv en clair),Origine des lots,Durée du projet,Fin de l'évaluation,Poste de l'étudiant,T01

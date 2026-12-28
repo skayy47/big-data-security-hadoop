@@ -1,0 +1,24 @@
+Safe mode is OFF
+2026-12-22 16:15:52,275 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at localhost/127.0.0.1:8032
+Total Nodes:1
+         Node-Id	     Node-State	Node-Http-Address	Number-of-Running-Containers
+SKAY.localdomain:35923	        RUNNING	SKAY.localdomain:8042	                           0
+2026-12-22 16:16:02,680 INFO impl.YarnClientImpl: Submitted application application_1797956112064_0001
+2026-12-22 16:16:23,075 INFO mapreduce.Job: Job job_1797956112064_0001 completed successfully
+		Map input records=15000
+		Reduce output records=12
+M01	1250
+M02	1250
+M03	1250
+M04	1250
+M05	1250
+M06	1250
+M07	1250
+M08	1250
+M09	1250
+M10	1250
+M11	1250
+M12	1250
+Sortie HDFS : /atlas/skia01/yarn_20261222T161552
+                Application-Id	    Application-Name	    Application-Type	      User	     Queue	             State	       Final-State	       Progress	                       Tracking-URL
+application_1797956112064_0001	          word count	           MAPREDUCE	    hadoop	root.default	          FINISHED	         SUCCEEDED	           100%	http://SKAY.localdomain:19888/jobhistory/job/job_1797956112064_0001

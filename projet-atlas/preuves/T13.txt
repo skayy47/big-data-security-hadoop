@@ -1,0 +1,26 @@
+T13 - Restaurer un objet chiffré, comparer les empreintes et vérifier les droits.
+Début : 2026-12-22T20:51:26Z
+
+{
+  "objet": "/formation/tp4/projet/skia01/confidentiel/identites.csv.gpg",
+  "sha256": "a19f5fe638d38b4bedf5c9230238925020e18cef1999e9257724df2e606e1955",
+  "date_utc": "2026-12-22T20:51:31Z",
+  "octets": 24493
+}
+
+$ [administration hdfs] hdfs dfs -put -f /tmp/atlas-rest/identites.csv.gpg /formation/tp4/projet/skia01/restauration/identites.csv.gpg; hdfs dfs -chmod 600 /formation/tp4/projet/skia01/restauration/identites.csv.gpg; rm -rf /tmp/atlas-rest
+
+# restauration et contrôle : 12.0 s
+sha256 sauvegarde : a19f5fe638d38b4bedf5c9230238925020e18cef1999e9257724df2e606e1955
+sha256 restauré   : a19f5fe638d38b4bedf5c9230238925020e18cef1999e9257724df2e606e1955
+
+$ [administration hdfs] hdfs dfs -stat '%A %u:%g %n' /formation/tp4/projet/skia01/restauration/identites.csv.gpg; hdfs dfs -test -e /formation/tp4/projet/skia01/confidentiel/identites.csv.gpg && echo original conservé
+rw------- hdfs:tp4admins identites.csv.gpg
+original conservé
+
+$ [prj_ana] hdfs dfs -cat /formation/tp4/projet/skia01/restauration/identites.csv.gpg > /tmp/atlas_lu_$$ ; r=$?; [ $r = 0 ] && echo "lu : $(wc -c < /tmp/atlas_lu_$$) octets"; rm -f /tmp/atlas_lu_$$; exit $r
+cat: Permission denied: user=prj_ana, access=READ, inode="/formation/tp4/projet/skia01/restauration/identites.csv.gpg":hdfs:tp4admins:-rw-------
+  -> code retour 1   (2026-12-22T20:51:52Z)
+
+Observé : Empreintes identiques (12.0 s), objet toujours chiffré, analyste refusé sur la copie.
+Statut : Réussi

@@ -1,0 +1,10 @@
+heure_utc,identite,chemin,operation,decision,source,politique,reference_trace,action_reponse
+2026-12-22T20:48:43.901Z,prj_ens,/formation/tp4/projet/skia01/interne/evaluations_pseudo.csv,open,autorisé,audit Ranger (Solr),79,8ed7dca8-a24f-488b-88ea-89559d26b870-0,continuité de service de l'enseignant
+2026-12-22T20:48:50.524Z,prj_ana,/formation/tp4/projet/skia01/interne/evaluations_pseudo.csv,open,refusé,audit Ranger (Solr),aucune (moteur hadoop-acl),cdb59a22-3563-4c4a-86b9-3e1eb0341e2d-0,avant attribution du rôle
+2026-12-22T20:49:04.492Z,prj_ana,/formation/tp4/projet/skia01/interne/evaluations_pseudo.csv,open,autorisé,audit Ranger (Solr),79,6628c318-37a8-4095-9599-0c3aabf49d55-0,lecture pendant la mission temporaire
+2026-12-22T20:49:15.626Z,prj_sco,/formation/tp4/projet/skia01/confidentiel/identites.csv.gpg,open,autorisé,audit Ranger (Solr),80,2854ccf2-b71e-462d-833b-1a9fc39ccfb3-0,accès légitime de la scolarité
+2026-12-22T20:49:20.471Z,prj_ana,/formation/tp4/projet/skia01/confidentiel/identites.csv.gpg,open,refusé,audit Ranger (Solr),aucune (moteur hadoop-acl),6cec1c86-7971-4db7-9432-53c9dc64271c-0,"compte dans l'alerte (3 refus en 5 minutes), puis retrait du rôle temporaire"
+2026-12-22T20:49:25.747Z,prj_ana,/formation/tp4/projet/skia01/confidentiel/identites.csv.gpg,open,refusé,audit Ranger (Solr),aucune (moteur hadoop-acl),bb0b23fd-b31b-4ee0-ba0c-3fd4aabefb32-0,"compte dans l'alerte (3 refus en 5 minutes), puis retrait du rôle temporaire"
+2026-12-22T20:49:31.293Z,prj_ana,/formation/tp4/projet/skia01/confidentiel/identites.csv.gpg,open,refusé,audit Ranger (Solr),aucune (moteur hadoop-acl),8f0ccbcd-4696-4960-b392-b32a06e74f8c-0,"compte dans l'alerte (3 refus en 5 minutes), puis retrait du rôle temporaire"
+2026-12-22T20:49:56.873Z,prj_ana,/formation/tp4/projet/skia01/interne/evaluations_pseudo.csv,open,refusé,audit Ranger (Solr),aucune (moteur hadoop-acl),c6598f04-2246-4707-8dd4-c246f7ff22ad-0,retour à l'état attendu après retrait
+2026-12-22T20:50:05.148Z,prj_ens,/formation/tp4/projet/skia01/interne/evaluations_pseudo.csv,open,autorisé,audit Ranger (Solr),79,07755144-fae1-45b3-8181-db3944bbeb1a-0,continuité de service de l'enseignant

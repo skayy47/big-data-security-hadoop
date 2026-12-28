@@ -1,0 +1,19 @@
+T10 - Lire l’extrait d’audit sous auditeur puis sous enseignant.
+Début : 2026-12-22T20:50:19Z
+
+$ [administration hdfs] hdfs dfs -put -f /tmp/atlas-ext/extrait_incident.csv /formation/tp4/projet/skia01/audit/extrait_incident.csv; hdfs dfs -chmod 600 /formation/tp4/projet/skia01/audit/extrait_incident.csv; rm -rf /tmp/atlas-ext
+
+$ [prj_aud] hdfs dfs -cat /formation/tp4/projet/skia01/audit/extrait_incident.csv 2>/dev/null
+heure_utc,identite,chemin,operation,decision,source,politique,reference_trace,action_reponse
+2026-12-22T20:48:43.901Z,prj_ens,/formation/tp4/projet/skia01/interne/evaluations_pseudo.csv,open,autorisé,audit Ranger (Solr),79,8ed7dca8-a24f-488b-88ea-89559d26b870-0,continuité de service de l'enseignant
+2026-12-22T20:48:50.524Z,prj_ana,/formation/tp4/projet/skia01/interne/evaluations_pseudo.csv,open,refusé,audit Ranger (Solr),aucune (moteur hadoop-acl),cdb59a22-3563-4c4a-86b9-3e1eb0341e2d-0,avant attribution du rôle
+2026-12-22T20:49:04.492Z,prj_ana,/formation/tp4/projet/skia01/interne/evaluations_pseudo.csv,open,autorisé,audit Ranger (Solr),79,6628c318-37a8-4095-9599-0c3aabf49d55-0,lecture pendant la mission temporaire
+2026-12-22T20:49:15.626Z,prj_sco,/formation/tp4/projet/skia01/confidentiel/identites.csv.gpg,open,autorisé,audit Ranger (Solr),80,2854ccf2-b71e-462d-833b-1a9fc39ccfb3-0,accès l
+  -> code retour 0   (2026-12-22T20:50:42Z)
+
+$ [prj_ens] hdfs dfs -cat /formation/tp4/projet/skia01/audit/extrait_incident.csv > /tmp/atlas_lu_$$ ; r=$?; [ $r = 0 ] && echo "lu : $(wc -c < /tmp/atlas_lu_$$) octets"; rm -f /tmp/atlas_lu_$$; exit $r
+cat: Permission denied: user=prj_ens, access=READ, inode="/formation/tp4/projet/skia01/audit/extrait_incident.csv":hdfs:tp4admins:-rw-------
+  -> code retour 1   (2026-12-22T20:50:45Z)
+
+Observé : Extrait de 9 événements : auditeur autorisé, enseignant refusé.
+Statut : Réussi

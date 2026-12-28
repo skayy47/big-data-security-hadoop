@@ -1,0 +1,21 @@
+T07 - Attribuer le rôle temporaire, relire le fichier interne sous analyste.
+Début : 2026-12-27T10:07:02Z
+
+# rôle Analyste attribué à prj_ana (Ranger)
+
+# décision autorisée effective après 4.4 s
+
+$ [prj_ana] klist
+Ticket cache: FILE:/home/tp4client/.tp4/prj_ana.ccache
+Default principal: prj_ana@TP4.EXAMPLE
+Valid starting       Expires              Service principal
+12/27/2026 10:06:45  12/27/2026 20:06:45  krbtgt/TP4.EXAMPLE@TP4.EXAMPLE
+	renew until 12/28/2026 10:06:45
+  -> code retour 0   (2026-12-27T10:07:08Z)
+
+$ [prj_ana] hdfs dfs -cat /formation/tp4/projet/skia01/interne/evaluations_pseudo.csv > /tmp/atlas_lu_$$ ; r=$?; [ $r = 0 ] && echo "lu : $(wc -c < /tmp/atlas_lu_$$) octets"; rm -f /tmp/atlas_lu_$$; exit $r
+lu : 791023 octets
+  -> code retour 0   (2026-12-27T10:07:15Z)
+
+Observé : Lecture du fichier interne autorisée 4.4 s après l'attribution du rôle.
+Statut : Réussi

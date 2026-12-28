@@ -1,0 +1,13 @@
+# 2026-12-22T20:52:09Z  repli natif : que se passe-t-il si le mode HDFS est trop large ?
+mode 600 : lecture par prj_aud (aucune politique Ranger pour ce compte) -> refusée
+mode 644 : lecture par prj_aud (aucune politique Ranger pour ce compte) -> AUTORISÉE
+mode 600 : lecture par prj_aud (aucune politique Ranger pour ce compte) -> refusée
+
+# 2026-12-22T20:52:38Z  cache du plugin : service tp4_hdfs, version 24
+ATLAS_DEPOT#78, ATLAS_INTERNE#79, ATLAS_CONFIDENTIEL#80, ATLAS_DIFFUSION#81, ATLAS_REJETS#82, ATLAS_AUDIT#83
+
+# 2026-12-22T20:53:36Z  vérifications de conformité
+C1 aucun courriel d'identité en clair dans les 12 fichiers HDFS : CONFORME
+C2 tous les fichiers du projet en mode 600 : CONFORME
+C3 rôle Analyste vide et lecture interne refusée à prj_ana : CONFORME
+C4 conservation des lots dans depot/ (30 jours proposés) : ['2026-12-22 evaluations_initiales.csv', '2026-12-22 evaluations_lot_02.csv', '2026-12-22 manifest_lots.json'] -> échéance non atteinte, purge non automatisée (ÉCART)

@@ -1,0 +1,7 @@
+T07 - Attribuer le rôle temporaire, relire le fichier interne sous analyste.
+Début : 2026-12-27T13:37:51Z
+
+# rôle Analyste attribué à prj_ana (Ranger)
+
+Observé : AssertionError : changement de rôle non pris en compte
+Statut : Échoué

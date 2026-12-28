@@ -1,0 +1,7 @@
+lot,ligne,id_evaluation,motif
+L02,602,EV000001,doublon : déjà accepté dans L01
+L02,603,EV014401,doublon : déjà accepté dans L02
+L02,604,EV015001,"note hors de l'intervalle [0, 20]"
+L02,605,EV015002,"présence hors de l'intervalle [0, 100]"
+L02,606,EV015003,matricule inconnu
+L02,607,EV015004,module inconnu

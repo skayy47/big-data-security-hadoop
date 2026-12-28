@@ -1,0 +1,16 @@
+[
+ {
+  "identite": "prj_ana",
+  "chemin": "/formation/tp4/projet/skia01/atelier_acl/temoin.txt",
+  "refus": 3,
+  "debut": "2026-12-22T20:47:12.484Z",
+  "fin": "2026-12-22T20:47:58.380Z"
+ },
+ {
+  "identite": "prj_ana",
+  "chemin": "/formation/tp4/projet/skia01/confidentiel/identites.csv.gpg",
+  "refus": 3,
+  "debut": "2026-12-22T20:49:20.471Z",
+  "fin": "2026-12-22T20:49:31.293Z"
+ }
+]

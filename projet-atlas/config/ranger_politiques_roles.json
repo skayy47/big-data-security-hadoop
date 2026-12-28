@@ -1,0 +1,217 @@
+{
+  "service": "tp4_hdfs",
+  "roles": [
+    {
+      "name": "Enseignant",
+      "users": [
+        "prj_ens"
+      ]
+    },
+    {
+      "name": "Analyste",
+      "users": []
+    }
+  ],
+  "politiques": [
+    {
+      "id": 78,
+      "name": "ATLAS_DEPOT",
+      "version": 1,
+      "isEnabled": true,
+      "isAuditEnabled": true,
+      "resources": {
+        "path": {
+          "values": [
+            "/formation/tp4/projet/skia01/depot"
+          ],
+          "isExcludes": false,
+          "isRecursive": true
+        }
+      },
+      "policyItems": [
+        {
+          "accesses": [
+            {
+              "type": "read",
+              "isAllowed": true
+            },
+            {
+              "type": "write",
+              "isAllowed": true
+            },
+            {
+              "type": "execute",
+              "isAllowed": true
+            }
+          ],
+          "users": [
+            "prj_sco"
+          ],
+          "delegateAdmin": false
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "name": "ATLAS_INTERNE",
+      "version": 1,
+      "isEnabled": true,
+      "isAuditEnabled": true,
+      "resources": {
+        "path": {
+          "values": [
+            "/formation/tp4/projet/skia01/interne/evaluations_pseudo.csv"
+          ],
+          "isExcludes": false,
+          "isRecursive": false
+        }
+      },
+      "policyItems": [
+        {
+          "accesses": [
+            {
+              "type": "read",
+              "isAllowed": true
+            }
+          ],
+          "roles": [
+            "Enseignant",
+            "Analyste"
+          ],
+          "delegateAdmin": false
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "name": "ATLAS_CONFIDENTIEL",
+      "version": 1,
+      "isEnabled": true,
+      "isAuditEnabled": true,
+      "resources": {
+        "path": {
+          "values": [
+            "/formation/tp4/projet/skia01/confidentiel"
+          ],
+          "isExcludes": false,
+          "isRecursive": true
+        }
+      },
+      "policyItems": [
+        {
+          "accesses": [
+            {
+              "type": "read",
+              "isAllowed": true
+            },
+            {
+              "type": "execute",
+              "isAllowed": true
+            }
+          ],
+          "users": [
+            "prj_sco"
+          ],
+          "delegateAdmin": false
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "name": "ATLAS_DIFFUSION",
+      "version": 1,
+      "isEnabled": true,
+      "isAuditEnabled": true,
+      "resources": {
+        "path": {
+          "values": [
+            "/formation/tp4/projet/skia01/diffusion"
+          ],
+          "isExcludes": false,
+          "isRecursive": true
+        }
+      },
+      "policyItems": [
+        {
+          "accesses": [
+            {
+              "type": "read",
+              "isAllowed": true
+            },
+            {
+              "type": "execute",
+              "isAllowed": true
+            }
+          ],
+          "users": [
+            "prj_sco",
+            "prj_ens",
+            "prj_ana",
+            "prj_aud"
+          ],
+          "delegateAdmin": false
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "name": "ATLAS_REJETS",
+      "version": 1,
+      "isEnabled": true,
+      "isAuditEnabled": true,
+      "resources": {
+        "path": {
+          "values": [
+            "/formation/tp4/projet/skia01/rejets/rapport_rejets.csv"
+          ],
+          "isExcludes": false,
+          "isRecursive": false
+        }
+      },
+      "policyItems": [
+        {
+          "accesses": [
+            {
+              "type": "read",
+              "isAllowed": true
+            }
+          ],
+          "users": [
+            "prj_sco"
+          ],
+          "delegateAdmin": false
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "name": "ATLAS_AUDIT",
+      "version": 1,
+      "isEnabled": true,
+      "isAuditEnabled": true,
+      "resources": {
+        "path": {
+          "values": [
+            "/formation/tp4/projet/skia01/audit/extrait_incident.csv"
+          ],
+          "isExcludes": false,
+          "isRecursive": false
+        }
+      },
+      "policyItems": [
+        {
+          "accesses": [
+            {
+              "type": "read",
+              "isAllowed": true
+            }
+          ],
+          "users": [
+            "prj_aud"
+          ],
+          "delegateAdmin": false
+        }
+      ]
+    }
+  ]
+}

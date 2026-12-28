@@ -1,0 +1,44 @@
+T01 - Vérifier les fichiers, charger L01 puis L02 et rejouer L02.
+Début : 2026-12-22T20:44:53Z
+
+$ atlas.py verifier-entrees
+OK  catalogue_modules.csv  12 lignes hors en-tête.
+OK  identites.csv  2400 lignes hors en-tête.
+OK  evaluations_initiales.csv  14400 lignes hors en-tête.
+OK  evaluations_lot_02.csv  606 lignes hors en-tête.
+Empreintes et manifeste vérifiés. Vous pouvez commencer la validation métier.
+
+# L01, L02 et les lots relus depuis depot/ avec le ticket prj_sco
+
+$ traitement.py depot sortie
+{
+  "lots": [
+    {
+      "lot": "L01",
+      "lues": 14400,
+      "acceptees": 14400,
+      "rejetees": 0
+    },
+    {
+      "lot": "L02",
+      "lues": 606,
+      "acceptees": 600,
+      "rejetees": 6
+    }
+  ],
+  "rejeu_L02": {
+    "avant": 15000,
+    "apres": 15000,
+    "ajoutees": 0,
+    "rejetees_au_rejeu": 606
+  },
+  "total_unique": 15000,
+  "pseudonymes_distincts": 2400,
+  "seuil": {
+    "etudiants_9_diffuses": 0,
+    "etudiants_10_diffuses": 1
+  }
+}
+
+Observé : 15000 évaluations uniques ; 6 rejets au premier traitement de L02 ; rejeu : 0 ligne ajoutée.
+Statut : Réussi

@@ -1,0 +1,17 @@
+T12 - Déchiffrer avec le secret autorisé, puis effectuer un essai sans le bon secret.
+Début : 2026-12-22T20:51:14Z
+
+$ gpg -d identites.csv.gpg   (secret autorisé)
+  code retour 0
+  sha256 référence : 1de04abe1675e97ba9a1b0b6124074961ebed1b91e5621cdda39d071cfcaee86
+  sha256 déchiffré : 1de04abe1675e97ba9a1b0b6124074961ebed1b91e5621cdda39d071cfcaee86
+
+$ gpg -d identites.csv.gpg   (autre trousseau, mauvais secret, sans cache d'agent)
+gpg: keybox '/root/atlas-travail/t12/g2/pubring.kbx' created
+gpg: AES256.CFB encrypted data
+gpg: encrypted with 1 passphrase
+gpg: decryption failed: Bad session key
+  code retour 2
+
+Observé : Déchiffrement intègre (SHA-256 identique) avec le secret ; échec sans le bon secret.
+Statut : Réussi

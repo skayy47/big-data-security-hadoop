@@ -1,0 +1,35 @@
+T08 - Lire le fichier chiffré sous scolarité. Faire trois tentatives avec analyste.
+Début : 2026-12-22T20:49:11Z
+
+$ [prj_sco] hdfs dfs -cat /formation/tp4/projet/skia01/confidentiel/identites.csv.gpg > /tmp/atlas_lu_$$ ; r=$?; [ $r = 0 ] && echo "lu : $(wc -c < /tmp/atlas_lu_$$) octets"; rm -f /tmp/atlas_lu_$$; exit $r
+lu : 24493 octets
+  -> code retour 0   (2026-12-22T20:49:16Z)
+
+$ [prj_ana] hdfs dfs -cat /formation/tp4/projet/skia01/confidentiel/identites.csv.gpg > /tmp/atlas_lu_$$ ; r=$?; [ $r = 0 ] && echo "lu : $(wc -c < /tmp/atlas_lu_$$) octets"; rm -f /tmp/atlas_lu_$$; exit $r
+cat: Permission denied: user=prj_ana, access=READ, inode="/formation/tp4/projet/skia01/confidentiel/identites.csv.gpg":hdfs:tp4admins:-rw-------
+  -> code retour 1   (2026-12-22T20:49:20Z)
+
+$ [prj_ana] hdfs dfs -cat /formation/tp4/projet/skia01/confidentiel/identites.csv.gpg > /tmp/atlas_lu_$$ ; r=$?; [ $r = 0 ] && echo "lu : $(wc -c < /tmp/atlas_lu_$$) octets"; rm -f /tmp/atlas_lu_$$; exit $r
+cat: Permission denied: user=prj_ana, access=READ, inode="/formation/tp4/projet/skia01/confidentiel/identites.csv.gpg":hdfs:tp4admins:-rw-------
+  -> code retour 1   (2026-12-22T20:49:26Z)
+
+$ [prj_ana] hdfs dfs -cat /formation/tp4/projet/skia01/confidentiel/identites.csv.gpg > /tmp/atlas_lu_$$ ; r=$?; [ $r = 0 ] && echo "lu : $(wc -c < /tmp/atlas_lu_$$) octets"; rm -f /tmp/atlas_lu_$$; exit $r
+cat: Permission denied: user=prj_ana, access=READ, inode="/formation/tp4/projet/skia01/confidentiel/identites.csv.gpg":hdfs:tp4admins:-rw-------
+  -> code retour 1   (2026-12-22T20:49:31Z)
+
+$ [prj_ens] hdfs dfs -cat /formation/tp4/projet/skia01/rejets/rapport_rejets.csv > /tmp/atlas_lu_$$ ; r=$?; [ $r = 0 ] && echo "lu : $(wc -c < /tmp/atlas_lu_$$) octets"; rm -f /tmp/atlas_lu_$$; exit $r
+cat: Permission denied: user=prj_ens, access=READ, inode="/formation/tp4/projet/skia01/rejets/rapport_rejets.csv":hdfs:tp4admins:-rw-------
+  -> code retour 1   (2026-12-22T20:49:36Z)
+
+$ [prj_ens] hdfs dfs -cat /formation/tp4/projet/skia01/rejets/rapport_rejets.csv > /tmp/atlas_lu_$$ ; r=$?; [ $r = 0 ] && echo "lu : $(wc -c < /tmp/atlas_lu_$$) octets"; rm -f /tmp/atlas_lu_$$; exit $r
+cat: Permission denied: user=prj_ens, access=READ, inode="/formation/tp4/projet/skia01/rejets/rapport_rejets.csv":hdfs:tp4admins:-rw-------
+  -> code retour 1   (2026-12-22T20:49:41Z)
+
+ALERTE  prj_ana  3 refus sur /formation/tp4/projet/skia01/atelier_acl/temoin.txt  entre 2026-12-22T20:47:12.484Z et 2026-12-22T20:47:58.380Z
+
+ALERTE  prj_ana  3 refus sur /formation/tp4/projet/skia01/confidentiel/identites.csv.gpg  entre 2026-12-22T20:49:20.471Z et 2026-12-22T20:49:31.293Z
+
+# cas sous le seuil : 2 refus de prj_ens sur rejets/ -> aucune alerte
+
+Observé : Scolarité autorisée ; 3 refus et 1 alerte pour l'analyste (3 refus). 2 refus de l'enseignant : aucune alerte.
+Statut : Réussi

@@ -1,0 +1,30 @@
+# contrôle normal
+2026-12-22T16:23:44Z  hdfs         running  healthy
+2026-12-22T16:23:44Z  ranger-db    running  healthy
+2026-12-22T16:23:44Z  ranger-solr  running  healthy
+2026-12-22T16:23:44Z  ranger       running  
+2026-12-22T16:23:50Z  DataNodes actifs : 1
+Services disponibles, aucune alerte.
+
+# panne provoquée : docker compose stop hdfs
+ Container tp4securite-hdfs-1  Stopping
+ Container tp4securite-hdfs-1  Stopped
+2026-12-22T16:23:59Z  hdfs         exited   
+2026-12-22T16:23:59Z  ranger-db    running  healthy
+2026-12-22T16:23:59Z  ranger-solr  running  healthy
+2026-12-22T16:23:59Z  ranger       running  
+2026-12-22T16:24:02Z  DataNodes actifs : 0
+ALERTE : hdfs, DataNode
+code retour 1
+
+# reprise : bash tp4.sh up
+code retour 0
+2026-12-22T16:24:40Z  hdfs         running  healthy
+2026-12-22T16:24:40Z  ranger-db    running  healthy
+2026-12-22T16:24:40Z  ranger-solr  running  healthy
+2026-12-22T16:24:40Z  ranger       running  
+2026-12-22T16:24:47Z  DataNodes actifs : 1
+Services disponibles, aucune alerte.
+durée de reprise : 45 s
+           9           12              1.4 M /formation/tp4/projet/skia01
+

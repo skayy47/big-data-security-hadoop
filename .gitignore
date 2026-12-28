@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+*.key
+*.keytab
+*.ccache
+*.pass
+.env*
+identites.csv
+correspondance.csv

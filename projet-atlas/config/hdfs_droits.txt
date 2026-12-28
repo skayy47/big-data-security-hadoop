@@ -1,0 +1,168 @@
+drwx--x--x   - hdfs tp4admins          0 2026-12-22 16:17 /formation/tp4/projet/skia01/atelier_acl
+-rw-------   1 hdfs tp4admins         33 2026-12-22 16:17 /formation/tp4/projet/skia01/atelier_acl/temoin.txt
+drwx--x--x   - hdfs tp4admins          0 2026-12-22 16:21 /formation/tp4/projet/skia01/audit
+-rw-------   1 hdfs tp4admins       2191 2026-12-22 16:21 /formation/tp4/projet/skia01/audit/extrait_incident.csv
+drwx--x--x   - hdfs tp4admins          0 2026-12-22 16:14 /formation/tp4/projet/skia01/confidentiel
+-rw-------   1 hdfs tp4admins      30284 2026-12-22 16:14 /formation/tp4/projet/skia01/confidentiel/correspondance.csv.gpg
+-rw-------   1 hdfs tp4admins      24493 2026-12-22 16:14 /formation/tp4/projet/skia01/confidentiel/identites.csv.gpg
+drwx------   - hdfs tp4admins          0 2026-12-22 16:19 /formation/tp4/projet/skia01/depot
+-rw-------   1 prj_sco tp4admins     572199 2026-12-22 16:13 /formation/tp4/projet/skia01/depot/evaluations_initiales.csv
+-rw-------   1 prj_sco tp4admins      24151 2026-12-22 16:13 /formation/tp4/projet/skia01/depot/evaluations_lot_02.csv
+-rw-------   1 prj_sco tp4admins        496 2026-12-22 16:13 /formation/tp4/projet/skia01/depot/manifest_lots.json
+drwx--x--x   - hdfs    tp4admins          0 2026-12-22 16:14 /formation/tp4/projet/skia01/diffusion
+-rw-------   1 hdfs    tp4admins        474 2026-12-22 16:14 /formation/tp4/projet/skia01/diffusion/catalogue_modules.csv
+-rw-------   1 hdfs    tp4admins        227 2026-12-22 16:14 /formation/tp4/projet/skia01/diffusion/indicateurs_modules.csv
+drwx--x--x   - hdfs    tp4admins          0 2026-12-22 16:14 /formation/tp4/projet/skia01/interne
+-rw-------   1 hdfs    tp4admins     791023 2026-12-22 16:14 /formation/tp4/projet/skia01/interne/evaluations_pseudo.csv
+drwx--x--x   - hdfs    tp4admins          0 2026-12-22 16:14 /formation/tp4/projet/skia01/rejets
+-rw-------   1 hdfs    tp4admins        313 2026-12-22 16:14 /formation/tp4/projet/skia01/rejets/rapport_rejets.csv
+drwx--x--x   - hdfs    tp4admins          0 2026-12-22 16:22 /formation/tp4/projet/skia01/restauration
+-rw-------   1 hdfs    tp4admins      24493 2026-12-22 16:22 /formation/tp4/projet/skia01/restauration/identites.csv.gpg
+# file: /formation/tp4/projet/skia01
+# owner: hdfs
+# group: tp4admins
+user::rwx
+group::--x
+other::--x
+
+# file: /formation/tp4/projet/skia01/atelier_acl
+# owner: hdfs
+# group: tp4admins
+user::rwx
+group::--x
+other::--x
+
+# file: /formation/tp4/projet/skia01/atelier_acl/temoin.txt
+# owner: hdfs
+# group: tp4admins
+user::rw-
+group::---
+other::---
+
+# file: /formation/tp4/projet/skia01/audit
+# owner: hdfs
+# group: tp4admins
+user::rwx
+group::--x
+other::--x
+
+# file: /formation/tp4/projet/skia01/audit/extrait_incident.csv
+# owner: hdfs
+# group: tp4admins
+user::rw-
+group::---
+other::---
+
+# file: /formation/tp4/projet/skia01/confidentiel
+# owner: hdfs
+# group: tp4admins
+user::rwx
+group::--x
+other::--x
+
+# file: /formation/tp4/projet/skia01/confidentiel/correspondance.csv.gpg
+# owner: hdfs
+# group: tp4admins
+user::rw-
+group::---
+other::---
+
+# file: /formation/tp4/projet/skia01/confidentiel/identites.csv.gpg
+# owner: hdfs
+# group: tp4admins
+user::rw-
+group::---
+other::---
+
+# file: /formation/tp4/projet/skia01/depot
+# owner: hdfs
+# group: tp4admins
+user::rwx
+group::---
+other::---
+
+# file: /formation/tp4/projet/skia01/depot/evaluations_initiales.csv
+# owner: prj_sco
+# group: tp4admins
+user::rw-
+group::---
+other::---
+
+# file: /formation/tp4/projet/skia01/depot/evaluations_lot_02.csv
+# owner: prj_sco
+# group: tp4admins
+user::rw-
+group::---
+other::---
+
+# file: /formation/tp4/projet/skia01/depot/manifest_lots.json
+# owner: prj_sco
+# group: tp4admins
+user::rw-
+group::---
+other::---
+
+# file: /formation/tp4/projet/skia01/diffusion
+# owner: hdfs
+# group: tp4admins
+user::rwx
+group::--x
+other::--x
+
+# file: /formation/tp4/projet/skia01/diffusion/catalogue_modules.csv
+# owner: hdfs
+# group: tp4admins
+user::rw-
+group::---
+other::---
+
+# file: /formation/tp4/projet/skia01/diffusion/indicateurs_modules.csv
+# owner: hdfs
+# group: tp4admins
+user::rw-
+group::---
+other::---
+
+# file: /formation/tp4/projet/skia01/interne
+# owner: hdfs
+# group: tp4admins
+user::rwx
+group::--x
+other::--x
+
+# file: /formation/tp4/projet/skia01/interne/evaluations_pseudo.csv
+# owner: hdfs
+# group: tp4admins
+user::rw-
+group::---
+other::---
+
+# file: /formation/tp4/projet/skia01/rejets
+# owner: hdfs
+# group: tp4admins
+user::rwx
+group::--x
+other::--x
+
+# file: /formation/tp4/projet/skia01/rejets/rapport_rejets.csv
+# owner: hdfs
+# group: tp4admins
+user::rw-
+group::---
+other::---
+
+# file: /formation/tp4/projet/skia01/restauration
+# owner: hdfs
+# group: tp4admins
+user::rwx
+group::--x
+other::--x
+
+# file: /formation/tp4/projet/skia01/restauration/identites.csv.gpg
+# owner: hdfs
+# group: tp4admins
+user::rw-
+group::---
+other::---
+
+

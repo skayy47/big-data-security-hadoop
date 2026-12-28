@@ -1,0 +1,6 @@
+hadoop.security.authentication = kerberos
+hadoop.security.authorization = true
+hadoop.rpc.protection = authentication
+dfs.encrypt.data.transfer = false
+dfs.namenode.acls.enabled = true
+dfs.http.policy = HTTP_ONLY

@@ -1,0 +1,17 @@
+T06 - Lire le fichier interne sous enseignant, sous auditeur et sous analyste avant attribution.
+Début : 2026-12-22T20:48:41Z
+
+$ [prj_ens] hdfs dfs -cat /formation/tp4/projet/skia01/interne/evaluations_pseudo.csv > /tmp/atlas_lu_$$ ; r=$?; [ $r = 0 ] && echo "lu : $(wc -c < /tmp/atlas_lu_$$) octets"; rm -f /tmp/atlas_lu_$$; exit $r
+lu : 791023 octets
+  -> code retour 0   (2026-12-22T20:48:44Z)
+
+$ [prj_aud] hdfs dfs -cat /formation/tp4/projet/skia01/interne/evaluations_pseudo.csv > /tmp/atlas_lu_$$ ; r=$?; [ $r = 0 ] && echo "lu : $(wc -c < /tmp/atlas_lu_$$) octets"; rm -f /tmp/atlas_lu_$$; exit $r
+cat: Permission denied: user=prj_aud, access=READ, inode="/formation/tp4/projet/skia01/interne/evaluations_pseudo.csv":hdfs:tp4admins:-rw-------
+  -> code retour 1   (2026-12-22T20:48:47Z)
+
+$ [prj_ana] hdfs dfs -cat /formation/tp4/projet/skia01/interne/evaluations_pseudo.csv > /tmp/atlas_lu_$$ ; r=$?; [ $r = 0 ] && echo "lu : $(wc -c < /tmp/atlas_lu_$$) octets"; rm -f /tmp/atlas_lu_$$; exit $r
+cat: Permission denied: user=prj_ana, access=READ, inode="/formation/tp4/projet/skia01/interne/evaluations_pseudo.csv":hdfs:tp4admins:-rw-------
+  -> code retour 1   (2026-12-22T20:48:50Z)
+
+Observé : Enseignant autorisé ; auditeur et analyste refusés.
+Statut : Réussi

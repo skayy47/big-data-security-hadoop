@@ -1,0 +1,35 @@
+T04 - Lire un indicateur sans ticket, puis avec un ticket métier valide.
+Début : 2026-12-22T20:47:58Z
+
+$ [sans ticket] klist
+klist: No credentials cache found (filename: /home/tp4client/.tp4/vide.ccache)
+  -> code retour 1   (2026-12-22T20:48:00Z)
+
+$ [sans ticket] hdfs getconf -confKey hadoop.security.authentication
+kerberos
+  -> code retour 0   (2026-12-22T20:48:05Z)
+
+$ [sans ticket] hdfs dfs -cat /formation/tp4/projet/skia01/diffusion/indicateurs_modules.csv
+2026-12-22 20:48:12,178 WARN ipc.Client: Exception encountered while connecting to the server hdfs.tp4.example/172.18.0.5:9000
+org.apache.hadoop.security.AccessControlException: Client cannot authenticate via:[TOKEN, KERBEROS]
+cat: DestHost:destPort hdfs.tp4.example:9000 , LocalHost:localPort hdfs.tp4.example/172.18.0.5:0. Failed on local exception: java.io.IOException: org.apache.hadoop.security.AccessControlException: Client cannot authenticate via:[TOKEN, KERBEROS]
+  -> code retour 1   (2026-12-22T20:48:12Z)
+
+$ [prj_ana] klist
+Ticket cache: FILE:/home/tp4client/.tp4/prj_ana.ccache
+Default principal: prj_ana@TP4.EXAMPLE
+Valid starting       Expires              Service principal
+12/22/2026 20:44:28  12/23/2026 06:44:28  krbtgt/TP4.EXAMPLE@TP4.EXAMPLE
+	renew until 12/23/2026 20:44:28
+  -> code retour 0   (2026-12-22T20:48:17Z)
+
+$ [prj_ana] hdfs dfs -cat /formation/tp4/projet/skia01/diffusion/indicateurs_modules.csv > /tmp/atlas_lu_$$ ; r=$?; [ $r = 0 ] && echo "lu : $(wc -c < /tmp/atlas_lu_$$) octets"; rm -f /tmp/atlas_lu_$$; exit $r
+lu : 227 octets
+  -> code retour 0   (2026-12-22T20:48:24Z)
+
+$ [prj_ana] hdfs dfs -cat /formation/tp4/projet/skia01/rejets/rapport_rejets.csv
+cat: Permission denied: user=prj_ana, access=READ, inode="/formation/tp4/projet/skia01/rejets/rapport_rejets.csv":hdfs:tp4admins:-rw-------
+  -> code retour 1   (2026-12-22T20:48:27Z)
+
+Observé : Sans ticket : échec d'authentification. Avec ticket : lecture autorisée ; refus d'autorisation sur rejets/ avec le même ticket.
+Statut : Réussi

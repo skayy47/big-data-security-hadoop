@@ -1,0 +1,86 @@
+[
+ {
+  "id": "bb33ecd0-5d8e-42f6-8ba6-8f4208d5657a-0",
+  "access": "open",
+  "enforcer": "hadoop-acl",
+  "repo": "tp4_hdfs",
+  "reqUser": "prj_ana",
+  "resource": "/formation/tp4/projet/skia01/rejets/rapport_rejets.csv",
+  "result": 0,
+  "policy": -1,
+  "action": "read",
+  "evtTime": "2026-12-22T20:48:27.299Z"
+ },
+ {
+  "id": "2854ccf2-b71e-462d-833b-1a9fc39ccfb3-0",
+  "access": "open",
+  "enforcer": "ranger-acl",
+  "repo": "tp4_hdfs",
+  "reqUser": "prj_sco",
+  "resource": "/formation/tp4/projet/skia01/confidentiel/identites.csv.gpg",
+  "result": 1,
+  "policy": 80,
+  "action": "read",
+  "evtTime": "2026-12-22T20:49:15.626Z"
+ },
+ {
+  "id": "6cec1c86-7971-4db7-9432-53c9dc64271c-0",
+  "access": "open",
+  "enforcer": "hadoop-acl",
+  "repo": "tp4_hdfs",
+  "reqUser": "prj_ana",
+  "resource": "/formation/tp4/projet/skia01/confidentiel/identites.csv.gpg",
+  "result": 0,
+  "policy": -1,
+  "action": "read",
+  "evtTime": "2026-12-22T20:49:20.471Z"
+ },
+ {
+  "id": "bb0b23fd-b31b-4ee0-ba0c-3fd4aabefb32-0",
+  "access": "open",
+  "enforcer": "hadoop-acl",
+  "repo": "tp4_hdfs",
+  "reqUser": "prj_ana",
+  "resource": "/formation/tp4/projet/skia01/confidentiel/identites.csv.gpg",
+  "result": 0,
+  "policy": -1,
+  "action": "read",
+  "evtTime": "2026-12-22T20:49:25.747Z"
+ },
+ {
+  "id": "8f0ccbcd-4696-4960-b392-b32a06e74f8c-0",
+  "access": "open",
+  "enforcer": "hadoop-acl",
+  "repo": "tp4_hdfs",
+  "reqUser": "prj_ana",
+  "resource": "/formation/tp4/projet/skia01/confidentiel/identites.csv.gpg",
+  "result": 0,
+  "policy": -1,
+  "action": "read",
+  "evtTime": "2026-12-22T20:49:31.293Z"
+ },
+ {
+  "id": "54a6e0c7-18cb-47ed-8273-1dac0ef76044-0",
+  "access": "open",
+  "enforcer": "hadoop-acl",
+  "repo": "tp4_hdfs",
+  "reqUser": "prj_ens",
+  "resource": "/formation/tp4/projet/skia01/rejets/rapport_rejets.csv",
+  "result": 0,
+  "policy": -1,
+  "action": "read",
+  "evtTime": "2026-12-22T20:49:36.039Z"
+ },
+ {
+  "id": "106c58e9-98c1-4ec2-9299-9f1f36113b91-0",
+  "access": "open",
+  "enforcer": "hadoop-acl",
+  "repo": "tp4_hdfs",
+  "reqUser": "prj_ens",
+  "resource": "/formation/tp4/projet/skia01/rejets/rapport_rejets.csv",
+  "result": 0,
+  "policy": -1,
+  "action": "read",
+  "evtTime": "2026-12-22T20:49:40.808Z"
+ }
+]
